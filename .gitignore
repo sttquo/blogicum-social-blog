@@ -1,0 +1,30 @@
+# Виртуальные окружения
+/venv/
+/.venv/
+/env/
+
+# Python-кэш и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Локальные файлы Django
+/blogicum/db.sqlite3
+/blogicum/media/
+
+# Кэши инструментов и тестов
+/.mypy_cache/
+/.pytest_cache/
+/.ruff_cache/
+
+# Отчёты покрытия тестами
+.coverage
+.coverage.*
+/htmlcov/
+
+# Логи
+*.log
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
