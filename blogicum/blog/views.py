@@ -1,13 +1,17 @@
+"""Представления приложения blog."""
 from django.http import Http404
 from django.shortcuts import render
 
+
 # Create your views here.
 def index(request):
+    """Отображает ленту публикаций."""
     template = 'blog/index.html'
     return render(request, template, {'posts': posts[::-1]})
 
 
 def post_detail(request, post_id):
+    """Отображает публикацию с указанным идентификатором."""
     template = 'blog/detail.html'
     post = posts_by_id.get(post_id)
     if post is None:
@@ -16,6 +20,7 @@ def post_detail(request, post_id):
 
 
 def category_posts(request, category_slug):
+    """Отображает страницу категории."""
     template = 'blog/category.html'
     return render(request, template, {'category_slug': category_slug})
 
