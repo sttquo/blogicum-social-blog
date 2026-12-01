@@ -11,7 +11,7 @@ def post_detail(request, id):
     template = 'blog/detail.html'
     post = next((post for post in posts if post['id'] == id), None)
     if post is None:
-        raise Http404
+        raise Http404(f'Пост с id={id} не найден')
     return render(request, template, {'post': post})
 
 
