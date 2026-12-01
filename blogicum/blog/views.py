@@ -7,11 +7,11 @@ def index(request):
     return render(request, template, {'posts': posts[::-1]})
 
 
-def post_detail(request, id):
+def post_detail(request, post_id):
     template = 'blog/detail.html'
-    post = next((post for post in posts if post['id'] == id), None)
+    post = posts_by_id.get(post_id)
     if post is None:
-        raise Http404(f'Пост с id={id} не найден')
+        raise Http404(f'Пост с id={post_id} не найден')
     return render(request, template, {'post': post})
 
 
@@ -62,3 +62,5 @@ posts = [
                 укутывал их, чтобы не испортились от дождя.''',
     },
 ]
+
+posts_by_id = {post['id']: post for post in posts}
